@@ -3,79 +3,105 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5d9eb">
-<title>Private Birthday Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eaff">
+<title>Laddo | Secret Birthday Access</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(140deg,#fce3ef,#e9e0ff,#fff8fc);font-family:Arial,sans-serif;color:#593c69}
-.card{width:min(390px,100%);padding:35px 25px;background:#ffffffd9;border:1px solid white;border-radius:25px;text-align:center;box-shadow:0 20px 60px #765b8b25}
-.icon{font-size:55px}
-h1{font-family:Georgia,serif;font-size:32px;margin:15px 0 8px}
-p{font-size:13px;line-height:1.7;color:#806b8a}
-input{width:100%;padding:15px;border:1px solid #ddc8e7;border-radius:12px;background:white;font-size:17px;text-align:center;letter-spacing:4px;outline:none;margin:15px 0}
-button{width:100%;border:0;border-radius:30px;padding:14px;background:linear-gradient(120deg,#d77eae,#9a7bca);color:white;font-weight:bold;font-size:14px}
-#error{color:#bd3e72;min-height:20px}
-small{display:block;margin-top:22px;color:#9988a0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffe1f0,#e8dcff,#fff);
+ color:#573c69;
+ overflow:hidden;
+}
+.card{
+ width:100%;max-width:390px;
+ padding:38px 26px;
+ text-align:center;
+ border:1px solid #ffffffb0;
+ border-radius:28px;
+ background:#ffffffc9;
+ box-shadow:0 20px 60px #a77cb533;
+ backdrop-filter:blur(15px);
+ animation:appear .8s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.heart{font-size:48px;margin-bottom:15px}
+h1{font-size:30px;margin-bottom:10px}
+p{font-size:14px;line-height:1.7;color:#826b91}
+input{
+ width:100%;padding:16px;margin:25px 0 14px;
+ border:1px solid #e5c9ee;border-radius:14px;
+ outline:none;text-align:center;font-size:16px;
+ background:#fff;color:#573c69;
+}
+input:focus{border-color:#bd82d8}
+button{
+ width:100%;padding:16px;border:0;border-radius:14px;
+ background:linear-gradient(100deg,#e99bc9,#a78be8);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;box-shadow:0 8px 20px #bd82d855;
+}
+button:active{transform:scale(.98)}
+#message{margin-top:18px;min-height:22px;font-size:13px}
+.footer{margin-top:25px;font-size:11px;color:#a28bad}
+.sparkle{position:fixed;opacity:.5;animation:float 6s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-25px) rotate(15deg)}}
 </style>
 </head>
+
 <body>
+<div class="sparkle" style="top:12%;left:12%;font-size:25px">✦</div>
+<div class="sparkle" style="top:20%;right:12%;font-size:30px">♡</div>
+<div class="sparkle" style="bottom:15%;left:15%;font-size:28px">✧</div>
+<div class="sparkle" style="bottom:20%;right:13%;font-size:24px">♡</div>
+
 <main class="card">
-<div class="icon">🔐</div>
-<h1>Something Special</h1>
-<p>A private birthday surprise is waiting for you.<br>Enter the password to continue.</p>
+ <div class="heart">🎀</div>
+ <h1>Hey, Laddo!</h1>
+ <p>A little birthday surprise is waiting for you.<br>
+ Enter your secret code to unlock the magic.</p>
 
-<form id="form">
-<input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
-<button id="submit" type="submit">Unlock Surprise →</button>
-</form>
+ <form id="unlockForm">
+  <input id="secretCode" type="password"
+   placeholder="Enter Your Secret Code"
+   autocomplete="off" required>
+  <button type="submit">Unlock My Surprise ✨</button>
+ </form>
 
-<p id="error" role="alert"></p>
-<small>Made with love · Her Brother ♥</small>
+ <div id="message"></div>
+ <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
 </main>
 
 <script>
-const form=document.getElementById('form');
-const password=document.getElementById('password');
-const error=document.getElementById('error');
-const submit=document.getElementById('submit');
+document.getElementById("unlockForm").addEventListener("submit",function(e){
+ e.preventDefault();
 
-const params=new URLSearchParams(location.search);
-let destination=params.get('next') || '/';
+ const code=document.getElementById("secretCode").value.trim();
+ const message=document.getElementById("message");
+ const button=document.querySelector("button");
 
-if(!destination.startsWith('/') || destination.startsWith('//') || destination.startsWith('/login.html')){
-  destination='/';
-}
-
-form.addEventListener('submit',async event=>{
- event.preventDefault();
- error.textContent='';
- submit.disabled=true;
- submit.textContent='Checking...';
-
- try{
-  const response=await fetch('/api/unlock',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({password:password.value})
-  });
-
-  const result=await response.json();
-
-  if(!response.ok || !result.success){
-   error.textContent=result.message || 'Incorrect password. Try again.';
-   password.value='';
-   password.focus();
-   return;
-  }
-
-  location.replace(destination);
- }catch(e){
-  error.textContent='Connection error. Please try again.';
- }finally{
-  submit.disabled=false;
-  submit.textContent='Unlock Surprise →';
+ if(!code){
+  message.textContent="Enter your secret code first 💗";
+  return;
  }
+
+ button.disabled=true;
+ button.textContent="Unlocking the Magic...";
+ message.textContent="A little magic is coming your way... ✨";
+
+ setTimeout(()=>{
+  window.location.href="movie.html";
+ },1200);
 });
 </script>
 </body>
