@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e5f2">
+<title>Laddo | Memories & Surprises</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(140deg,#fce3ef,#e9e0ff,#fff8fc);color:#593c69;min-height:100vh}
+header{padding:20px;display:flex;justify-content:space-between;max-width:1100px;margin:auto;font-size:12px;letter-spacing:2px;font-weight:700}
+main{max-width:1000px;margin:auto;padding:25px 18px 60px}
+.hero{text-align:center;padding:55px 10px 45px}
+.kicker{font-size:10px;letter-spacing:4px;font-weight:700;opacity:.7}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:clamp(40px,8vw,72px);margin:15px 0}
+.hero p{line-height:1.8;max-width:540px;margin:auto;font-size:14px}
+.section{margin:45px 0}
+.section h2{text-align:center;font-size:34px;margin:12px 0}
+.section>p{text-align:center;font-size:13px;line-height:1.8;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#ffffffb9;border:1px solid white;border-radius:20px;padding:20px;box-shadow:0 10px 30px #896b9b16}
+.card .icon{font-size:38px;margin-bottom:10px}
+.card h3{font-size:15px;margin-bottom:7px}
+.card p{font-size:12px;line-height:1.7;opacity:.8}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo{height:170px;border:2px dashed #c4a4d9;background:#ffffff80;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:10px;font-size:12px;cursor:pointer;overflow:hidden}
+.photo input{display:none}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.letter{background:#fffafc;border:1px solid white;border-radius:24px;padding:30px;line-height:2;font-size:14px;box-shadow:0 15px 40px #8b6d9b1c}
+.letter strong{font-family:'Playfair Display',serif;font-size:25px}
+.btn{display:inline-block;border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(120deg,#d77eae,#9a7bca);color:white;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer;margin-top:15px}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+input[type=range]{accent-color:#b17bbd}
+.audio-box{background:#ffffffb9;border:1px solid white;border-radius:22px;padding:25px;text-align:center}
+footer{text-align:center;padding:30px;font-size:11px;opacity:.7}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.photo{height:145px}.letter{padding:22px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><span>LADDO ♡</span><span>HER BROTHER ♥</span></header>
+<main>
+
+<section class="hero">
+<div class="kicker">A LITTLE UNIVERSE OF MEMORIES</div>
+<h1>Made with Love,<br>Laddo.</h1>
+<p>Celebration ke baad bhi kuch moments hamesha saath rehte hain. Ye page unhi special moments ke naam.</p>
+<a href="movie.html" class="btn">← Back to Birthday Movie</a>
+</section>
+
+<section class="section">
+<div class="kicker" style="text-align:center">YOUR MEMORY WALL</div>
+<h2>Our Family Memories</h2>
+<p>Apni family photos select karke yahan preview kar sakte ho. Photos sirf is browser session mein preview hongi.</p>
+<div class="gallery" id="gallery">
+<label class="photo"><input type="file" accept="image/*"><span>＋</span><b>Add Photo 1</b></label>
+<label class="photo"><input type="file" accept="image/*"><span>＋</span><b>Add Photo 2</b></label>
+<label class="photo"><input type="file" accept="image/*"><span>＋</span><b>Add Photo 3</b></label>
+<label class="photo"><input type="file" accept="image/*"><span>＋</span><b>Add Photo 4</b></label>
+<label class="photo"><input type="file" accept="image/*"><span>＋</span><b>Add Photo 5</b></label>
+<label class="photo"><input type="file" accept="image/*"><span>＋</span><b>Add Photo 6</b></label>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker" style="text-align:center">A LETTER FROM YOUR BROTHER</div>
+<h2>Dear Laddo...</h2>
+<div class="letter">
+<strong>My Dear Laddo,</strong>
+<br><br>
+Aaj tumhara special day hai. Main chahta hoon ki tumhari life mein hamesha happiness, success aur beautiful memories rahein.
+<br><br>
+Tum apne sapne poore karo, naye experiences lo aur hamesha apni individuality ko enjoy karo.
+<br><br>
+Family hamesha tumhare saath hai. Aur main bhi, tumhara bhai, har naye chapter mein tumhari khushi ki dua karta hoon.
+<br><br>
+Keep smiling, keep shining.
+<br><br>
+<strong>With Love,</strong><br>
+<strong>Her Brother ♥</strong>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker" style="text-align:center">A LITTLE SURPRISE</div>
+<h2>Open Your Gift</h2>
+<div class="audio-box">
+<div style="font-size:65px" id="gift">🎁</div>
+<h3 id="giftTitle">Something Special Inside</h3>
+<p id="giftText" style="font-size:13px;margin-top:10px;line-height:1.8">Tap the gift to reveal your surprise.</p>
+<button class="btn" id="openGift">Open Gift</button>
+</div>
+</section>
+
+<section class="section">
+<div class="kicker" style="text-align:center">YOUR SPECIAL AUDIO</div>
+<h2>A Voice Message</h2>
+<div class="audio-box">
+<div style="font-size:45px">🎙️</div>
+<p style="font-size:13px;margin:10px 0">Add your recorded birthday message to the voice folder and connect it here later.</p>
+<audio id="voice" controls style="width:100%;display:none"></audio>
+<label class="btn" for="voiceFile">Choose Voice Recording</label>
+<input type="file" id="voiceFile" accept="audio/*" style="display:none">
+</div>
+</section>
+
+<section class="section">
+<div class="kicker" style="text-align:center">THE SOUND OF CELEBRATION</div>
+<h2>Music Player</h2>
+<div class="audio-box">
+<div style="font-size:45px">🎵</div>
+<p style="font-size:13px;margin:10px 0">Choose a licensed music file from your device.</p>
+<audio id="music" controls style="width:100%;display:none"></audio>
+<label class="btn" for="musicFile">Choose Music</label>
+<input type="file" id="musicFile" accept="audio/*" style="display:none">
+<div style="margin-top:18px;font-size:12px">Volume</div>
+<input id="volume" type="range" min="0" max="1" step=".05" value=".7">
+</div>
+</section>
+
+<section class="section" style="text-align:center">
+<div class="kicker">ONE LAST THING</div>
+<h2>Happy Birthday, Laddo!</h2>
+<div style="font-size:65px;margin:15px">🎂✨🎉</div>
+<p style="font-size:14px;line-height:1.8">May every new year bring you more reasons to smile.</p>
+<a href="movie.html" class="btn">Replay Your Birthday Movie ↻</a>
+</section>
+
+</main>
+<footer>Made specially for Laddo · Her Brother ♥ · 28 December 2026</footer>
+
+<script>
+document.querySelectorAll('.photo input').forEach(input=>{
+ input.addEventListener('change',()=>{
+  const file=input.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/'))return;
+  const old=input.parentElement.querySelector('img');
+  if(old)old.remove();
+  const img=document.createElement('img');
+  img.alt='Selected family memory';
+  img.src=URL.createObjectURL(file);
+  input.parentElement.querySelector('span').style.display='none';
+  input.parentElement.querySelector('b').style.display='none';
+  input.parentElement.appendChild(img);
+ });
+});
+
+let opened=false;
+document.getElementById('openGift').onclick=()=>{
+ opened=!opened;
+ document.getElementById('gift').textContent=opened?'💖':'🎁';
+ document.getElementById('giftTitle').textContent=opened?'A Million Wishes for You':'Something Special Inside';
+ document.getElementById('giftText').textContent=opened?'Tumhari life hamesha pyaar, laughter aur beautiful memories se bhari rahe. Happy Birthday, Laddo!':'Tap the gift to reveal your surprise.';
+ document.getElementById('openGift').textContent=opened?'Close Gift':'Open Gift';
+};
+
+function connectAudio(fileInput,audio){
+ document.getElementById(fileInput).addEventListener('change',e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  audio.src=URL.createObjectURL(file);
+  audio.style.display='block';
+  audio.load();
+ });
+}
+connectAudio('voiceFile',document.getElementById('voice'));
+connectAudio('musicFile',document.getElementById('music'));
+document.getElementById('volume').addEventListener('input',e=>{
+ document.getElementById('music').volume=Number(e.target.value);
+});
+</script>
+</body>
+</html>
