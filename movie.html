@@ -3,431 +3,181 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8d9e9">
-<title>Laddo | Birthday Movie</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9e5f1">
+<title>Laddo | Birthday Celebration</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-
-:root {
-  --pink:#f3a9cb;
-  --lavender:#c9b5f2;
-  --deep:#593c69;
-  --white:#fffaff;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  background:linear-gradient(140deg,#fce5ef,#eee5ff,#fff8fc);
-  color:var(--deep);
-  font-family:'DM Sans',sans-serif;
-  overflow:hidden;
-}
-.movie{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.top{
-  width:min(100%,900px);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:15px;
-  font-size:12px;
-  letter-spacing:2px;
-}
-.brand{font-weight:700}
-.progress{
-  width:min(100%,900px);
-  height:4px;
-  background:#ffffffa8;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:15px;
-}
-.bar{
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#e58bb8,#9d81d5);
-  transition:width .7s ease;
-}
-.screen{
-  width:min(100%,900px);
-  height:min(72vh,590px);
-  min-height:430px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #ffffffc9;
-  border-radius:28px;
-  box-shadow:0 25px 80px #876a9b30;
-  background:linear-gradient(145deg,#f9d8e9,#e9dfff);
-}
-.scene{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:30px 22px;
-  text-align:center;
-  opacity:0;
-  transform:scale(1.04);
-  pointer-events:none;
-  transition:opacity .8s ease,transform 1s ease;
-}
-.scene.active{
-  opacity:1;
-  transform:scale(1);
-  pointer-events:auto;
-}
-.scene h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(35px,7vw,68px);
-  line-height:1.1;
-  margin:12px 0;
-}
-.scene p{
-  max-width:550px;
-  line-height:1.8;
-  font-size:15px;
-}
-.kicker{
-  font-size:11px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  font-weight:700;
-  opacity:.7;
-}
-.glow{
-  position:absolute;
-  width:260px;height:260px;
-  border-radius:50%;
-  background:#ffffff65;
-  filter:blur(35px);
-  animation:float 5s infinite ease-in-out;
-}
-@keyframes float{
-  50%{transform:translate(20px,-20px) scale(1.1)}
-}
-.heart{
-  font-size:65px;
-  animation:beat 1.5s infinite;
-}
-@keyframes beat{
-  50%{transform:scale(1.16)}
-}
-.sparkles{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background-image:
-   radial-gradient(#fff 1.5px,transparent 2px),
-   radial-gradient(#ffffffb0 1px,transparent 2px);
-  background-size:75px 75px,115px 115px;
-  animation:drift 18s linear infinite;
-}
-@keyframes drift{
-  to{background-position:150px 200px,-115px 150px}
-}
-
-/* MAP SCENE */
-.map{
-  width:min(85%,390px);
-  height:270px;
-  position:relative;
-  margin:20px 0;
-}
-.india{
-  width:190px;
-  height:245px;
-  margin:auto;
-  background:linear-gradient(145deg,#f6b8d5,#bba6eb);
-  clip-path:polygon(24% 0,65% 7%,83% 24%,72% 39%,90% 55%,70% 68%,62% 88%,48% 100%,39% 77%,23% 66%,12% 48%,21% 29%,7% 15%);
-  filter:drop-shadow(0 8px 12px #8c6caa55);
-  position:relative;
-}
-.map-dot{
-  position:absolute;
-  width:12px;height:12px;
-  border:3px solid white;
-  background:#a66fbd;
-  border-radius:50%;
-  box-shadow:0 0 0 7px #ffffff50;
-}
-.dot-india{top:48%;left:48%}
-.dot-mp{top:43%;left:48%;background:#e17ba9}
-.dot-datia{top:40%;left:45%;background:#7658ad}
-.map-label{
-  position:absolute;
-  font-size:12px;
-  font-weight:700;
-  background:#fffafcdd;
-  border-radius:20px;
-  padding:7px 12px;
-}
-.label-india{bottom:10px;right:0}
-.label-mp{top:42%;right:0}
-.label-datia{top:28%;left:0}
-
-/* RICKSHAW */
-.road{
-  position:absolute;
-  bottom:55px;
-  width:120%;
-  height:65px;
-  left:-10%;
-  background:#ffffff9c;
-  border-top:3px dashed #c69dc6;
-  border-bottom:3px dashed #c69dc6;
-}
-.rickshaw{
-  font-size:75px;
-  position:relative;
-  z-index:2;
-  animation:drive 4s ease-in-out infinite alternate;
-}
-@keyframes drive{
-  from{transform:translateX(-100px) rotate(-2deg)}
-  to{transform:translateX(100px) rotate(2deg)}
-}
-.landscape{
-  position:absolute;
-  bottom:0;
-  width:100%;
-  height:100px;
-  background:linear-gradient(transparent,#c4a7d8);
-  clip-path:polygon(0 50%,20% 15%,40% 55%,60% 10%,80% 45%,100% 20%,100% 100%,0 100%);
-}
-
-/* HOUSE */
-.house{
-  width:210px;height:155px;
-  position:relative;
-  margin:30px auto 15px;
-  background:#fff7fb;
-  border:5px solid #d7b5e6;
-  border-radius:10px;
-  box-shadow:0 15px 35px #7b5d8c25;
-}
-.roof{
-  position:absolute;
-  top:-65px;left:-20px;
-  width:240px;height:75px;
-  background:#c18fca;
-  clip-path:polygon(50% 0,100% 100%,0 100%);
-}
-.door{
-  position:absolute;
-  bottom:0;left:78px;
-  width:50px;height:85px;
-  background:#b58ac6;
-  border-radius:8px 8px 0 0;
-}
-.window{
-  position:absolute;
-  top:35px;
-  width:35px;height:35px;
-  background:#e7c4ef;
-  border:4px solid #b58ac6;
-}
-.window.left{left:20px}
-.window.right{right:20px}
-.bunting{
-  font-size:27px;
-  letter-spacing:8px;
-  margin-bottom:12px;
-  animation:float 3s infinite;
-}
-.controls{
-  width:min(100%,900px);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-top:18px;
-}
-button{
-  border:0;
-  border-radius:30px;
-  padding:12px 21px;
-  font:600 13px 'DM Sans';
-  cursor:pointer;
-  color:#fff;
-  background:linear-gradient(120deg,#d77eae,#9a7bca);
-  box-shadow:0 7px 18px #a17ba933;
-}
-button.secondary{
-  color:#674b78;
-  background:#ffffffb8;
-  box-shadow:none;
-}
-button:disabled{opacity:.35;cursor:not-allowed}
-.counter{font-size:12px;opacity:.7}
-.note{
-  font-size:11px;
-  opacity:.65;
-  margin-top:13px;
-  text-align:center;
-}
-@media(max-width:600px){
-  .movie{padding:12px}
-  .screen{height:68vh;min-height:430px;border-radius:22px}
-  .scene{padding:22px 16px}
-  .scene p{font-size:13px}
-  .map{transform:scale(.88)}
-  .controls button{padding:11px 15px}
-}
+body{font-family:'DM Sans',sans-serif;color:#593c69;background:linear-gradient(135deg,#fce3ef,#e9e0ff,#fff8fc);min-height:100vh;overflow:hidden}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:15px}
+.top{width:min(900px,100%);display:flex;justify-content:space-between;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
+.progress{width:min(900px,100%);height:4px;background:#ffffff99;border-radius:20px;margin-bottom:14px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#e58bb8,#9d81d5);transition:.5s}
+.screen{position:relative;width:min(900px,100%);height:min(72vh,600px);min-height:440px;border-radius:26px;background:linear-gradient(145deg,#f9d8e9,#e9dfff);box-shadow:0 25px 80px #876a9b30;overflow:hidden;border:1px solid white}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;opacity:0;transform:scale(1.04);pointer-events:none;transition:opacity .7s,transform .8s}
+.scene.active{opacity:1;transform:scale(1);pointer-events:auto}
+.scene h1{font:600 clamp(34px,7vw,64px) 'Playfair Display',serif;line-height:1.12;margin:13px 0}
+.scene p{font-size:14px;line-height:1.8;max-width:520px}
+.kicker{font-size:10px;letter-spacing:4px;font-weight:700;opacity:.7}
+.art{font-size:85px;margin:15px 0;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+.heart{font-size:60px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.17)}}
+.controls{width:min(900px,100%);display:flex;justify-content:space-between;align-items:center;margin-top:17px;gap:10px}
+button{border:0;border-radius:30px;padding:12px 20px;background:linear-gradient(120deg,#d77eae,#9a7bca);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#fff;color:#674b78}
+button:disabled{opacity:.35}
+.counter{font-size:12px}
+.note{font-size:10px;opacity:.6;margin-top:12px}
+.family{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.person{background:#ffffffb9;border:1px solid white;border-radius:18px;padding:13px 15px;min-width:90px;box-shadow:0 8px 20px #8d72a31a}
+.person span{display:block;font-size:28px;margin-bottom:5px}
+.person b{font-size:12px}
+.cake{position:relative;width:190px;height:130px;margin:25px 0}
+.cake-top{position:absolute;top:28px;width:190px;height:38px;background:#fff1f8;border-radius:50%;border:4px solid #e7a8cb}
+.cake-body{position:absolute;top:45px;left:8px;width:174px;height:65px;background:linear-gradient(#e9a2c6,#d77eae);border-radius:8px 8px 20px 20px}
+.cake-bottom{position:absolute;bottom:0;left:-4px;width:198px;height:12px;background:#b98bcd;border-radius:50%}
+.flame{position:absolute;top:-12px;left:88px;font-size:25px}
+.gift{font-size:90px;animation:float 2.5s infinite}
+.photo-frame{width:min(300px,90%);height:190px;border:10px solid white;border-radius:15px;background:linear-gradient(135deg,#e9c4e5,#f7d9e9);box-shadow:0 15px 35px #7b5d8c35;display:flex;align-items:center;justify-content:center;font-size:60px;margin:20px 0}
+@media(max-width:600px){.screen{height:68vh;min-height:440px}.scene p{font-size:13px}.person{min-width:75px;padding:10px}.person span{font-size:24px}}
 </style>
 </head>
-
 <body>
-<main class="movie">
-  <div class="top">
-    <span class="brand">LADDO'S BIRTHDAY FILM</span>
-    <span>HER BROTHER ♥</span>
-  </div>
+<main>
+<div class="top"><span>LADDO'S BIRTHDAY FILM</span><span>HER BROTHER ♥</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="screen">
 
-  <div class="progress"><div class="bar" id="bar"></div></div>
+<article class="scene active">
+<div class="heart">♡</div><div class="kicker">A LITTLE WORLD MADE FOR YOU</div>
+<h1>Happy Birthday<br>Laddo!</h1>
+<p>Aaj ka din sirf tumhare naam. Ek journey, memories aur family ke pyaar ke saath.</p>
+</article>
 
-  <section class="screen" id="screen">
-    <div class="sparkles"></div>
+<article class="scene">
+<div class="kicker">OUR JOURNEY BEGINS</div><h1>Somewhere in India</h1><div class="art">🇮🇳</div>
+<p>Ek special safar, ek special destination.</p>
+</article>
 
-    <!-- SCENE 1 -->
-    <article class="scene active">
-      <div class="glow"></div>
-      <div class="heart">♡</div>
-      <div class="kicker">A little world made for you</div>
-      <h1>Happy Birthday<br>Laddo!</h1>
-      <p>Aaj ka din sirf tumhare naam. Ek chhoti si journey, bahut saari memories aur family ka dher saara pyaar.</p>
-    </article>
+<article class="scene">
+<div class="kicker">THE HEART OF INDIA</div><h1>Madhya Pradesh</h1><div class="art">🌸</div>
+<p>Ab hum apni manzil ke aur kareeb hain.</p>
+</article>
 
-    <!-- SCENE 2 -->
-    <article class="scene">
-      <div class="kicker">Our journey begins</div>
-      <h1>Somewhere<br>in India...</h1>
-      <p>Chalo, ek special journey par chalte hain. Is kahaani ka har raasta tum tak aata hai.</p>
-      <div class="map">
-        <div class="india"></div>
-        <div class="map-dot dot-india"></div>
-        <span class="map-label label-india">INDIA</span>
-      </div>
-    </article>
+<article class="scene">
+<div class="kicker">DESTINATION REVEALED</div><h1>Datia</h1><div class="art">📍</div>
+<p>Agla stop — Baghat, apne ghar ki taraf!</p>
+</article>
 
-    <!-- SCENE 3 -->
-    <article class="scene">
-      <div class="kicker">A beautiful place</div>
-      <h1>Madhya Pradesh</h1>
-      <p>India ke dil se, ek special jagah ki taraf...</p>
-      <div class="map">
-        <div class="india"></div>
-        <div class="map-dot dot-mp"></div>
-        <span class="map-label label-mp">MADHYA PRADESH</span>
-      </div>
-    </article>
+<article class="scene">
+<div class="kicker">THE JOURNEY CONTINUES</div><h1>Chalo Ghar Chalein!</h1><div class="art">🛺</div>
+<p>Ek special ride tumhara intezaar kar rahi hai.</p>
+</article>
 
-    <!-- SCENE 4 -->
-    <article class="scene">
-      <div class="kicker">Destination revealed</div>
-      <h1>Datia</h1>
-      <p>Ab manzil paas hai. Agla stop — Baghat, ghar ki taraf!</p>
-      <div class="map">
-        <div class="india"></div>
-        <div class="map-dot dot-datia"></div>
-        <span class="map-label label-datia">DATIA</span>
-      </div>
-    </article>
+<article class="scene">
+<div class="kicker">ALMOST THERE</div><h1>Welcome Home</h1><div class="art">🏡</div>
+<p>Ghar wahi hai, apne wahi hain... lekin aaj kuch alag hone wala hai.</p>
+</article>
 
-    <!-- SCENE 5 -->
-    <article class="scene">
-      <div class="kicker">The journey continues</div>
-      <h1>Chalo ghar chalein!</h1>
-      <p>Datia se Baghat tak ek special ride tumhara intezaar kar rahi hai.</p>
-      <div class="rickshaw">🛺</div>
-      <div class="road"></div>
-      <div class="landscape"></div>
-    </article>
+<article class="scene">
+<div class="kicker">THE SECRET IS OUT</div><div class="art">🎀🎈🎊</div>
+<h1>Surprise,<br>Laddo!</h1>
+<p>Sab tumhara intezaar kar rahe hain. Celebration shuru!</p>
+</article>
 
-    <!-- SCENE 6 -->
-    <article class="scene">
-      <div class="kicker">Almost there...</div>
-      <h1>Welcome Home</h1>
-      <div class="house">
-        <div class="roof"></div>
-        <div class="window left"></div>
-        <div class="window right"></div>
-        <div class="door"></div>
-      </div>
-      <p>Ghar wahi hai, apne wahi hain... lekin aaj kuch alag hone wala hai.</p>
-    </article>
+<article class="scene">
+<div class="kicker">THE PEOPLE WHO LOVE YOU</div><h1>Your Family</h1>
+<div class="family">
+<div class="person"><span>👨</span><b>Mamma</b></div>
+<div class="person"><span>👨</span><b>Papa</b></div>
+<div class="person"><span>👴</span><b>Dada</b></div>
+<div class="person"><span>👵</span><b>Dadi</b></div>
+<div class="person"><span>👦</span><b>Harsh</b></div>
+<div class="person"><span>👧</span><b>Laddo</b></div>
+</div>
+<p>Ek family, bahut saara pyaar aur aaj ki sabse special celebration.</p>
+</article>
 
-    <!-- SCENE 7 -->
-    <article class="scene">
-      <div class="kicker">A surprise is waiting</div>
-      <div class="bunting">🎀 ✨ 🎈 ✨ 🎀</div>
-      <h1>Surprise,<br>Laddo!</h1>
-      <p>Sab tumhara intezaar kar rahe hain. Aur celebration abhi shuru hua hai!</p>
-      <div class="heart">🎂</div>
-    </article>
-  </section>
+<article class="scene">
+<div class="kicker">MAKE A WISH</div><h1>Time for Cake!</h1>
+<div class="cake"><div class="flame">🕯️</div><div class="cake-top"></div><div class="cake-body"></div><div class="cake-bottom"></div></div>
+<p>Sabki nazrein birthday girl par. Happy Birthday!</p>
+</article>
 
-  <div class="controls">
-    <button class="secondary" id="prev">← Back</button>
-    <span class="counter" id="counter">01 / 07</span>
-    <button id="next">Next scene →</button>
-  </div>
-  <p class="note">Use Next to continue your birthday movie</p>
+<article class="scene">
+<div class="kicker">A SWEET FAMILY MOMENT</div><div class="art">🍰</div>
+<h1>Sharing Happiness</h1>
+<p>Laddo sabko ek-ek bite cake khilati hai. Chhoti si moment, lifetime ki memory.</p>
+<div class="family"><div class="person">Mamma</div><div class="person">Papa</div><div class="person">Dada</div><div class="person">Dadi</div><div class="person">Harsh</div></div>
+</article>
+
+<article class="scene">
+<div class="kicker">TRADITION & BLESSINGS</div><div class="art">🪔</div>
+<h1>Shubh Aashirwad</h1>
+<p>Tilak, blessings aur family ki taraf se dher saara pyaar.</p>
+</article>
+
+<article class="scene">
+<div class="kicker">LITTLE GIFTS, BIG LOVE</div><div class="gift">🎁</div>
+<h1>Special Surprises</h1>
+<p>Mamma-Papa aur Dada-Dadi ki taraf se shagun. Har gift ke saath ek dua.</p>
+</article>
+
+<article class="scene">
+<div class="kicker">FROM YOUR BROTHER</div><div class="gift">💝</div>
+<h1>One More Gift...</h1>
+<p>Laddo, ye meri taraf se. Gift chhota ya bada nahi hota, uske peeche ka pyaar important hota hai.</p>
+<p><b>— Her Brother, Harsh ♥</b></p>
+</article>
+
+<article class="scene">
+<div class="kicker">ONE FAMILY, ONE FRAME</div>
+<div class="photo-frame">📸</div>
+<h1>Forever Together</h1>
+<p>Chhe log, ek family aur anek yaadein. Ye moment hamesha yaad rahega.</p>
+</article>
+
+<article class="scene">
+<div class="kicker">THE MOST IMPORTANT MESSAGE</div><div class="heart">♡</div>
+<h1>Stay Happy,<br>Laddo!</h1>
+<p>Hamesha khush raho, apne sapne poore karo aur apni smile kabhi mat khona.</p>
+<p><b>With love, Her Brother ♥</b></p>
+</article>
+
+</section>
+
+<div class="controls">
+<button class="secondary" id="prev">← Back</button>
+<span class="counter" id="counter">01 / 15</span>
+<button id="next">Next scene →</button>
+</div>
+<p class="note">Birthday Movie · Use the arrows or buttons to navigate</p>
 </main>
 
 <script>
-const scenes = [...document.querySelectorAll('.scene')];
-const bar = document.getElementById('bar');
-const counter = document.getElementById('counter');
-const prev = document.getElementById('prev');
-const next = document.getElementById('next');
-let current = 0;
+const scenes=[...document.querySelectorAll('.scene')];
+const bar=document.getElementById('bar');
+const counter=document.getElementById('counter');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+let current=0;
 
-function showScene(index){
-  current = Math.max(0, Math.min(index, scenes.length - 1));
-
-  scenes.forEach((scene, i) => {
-    scene.classList.toggle('active', i === current);
-  });
-
-  bar.style.width = ((current + 1) / scenes.length * 100) + '%';
-  counter.textContent =
-    String(current + 1).padStart(2, '0') + ' / ' +
-    String(scenes.length).padStart(2, '0');
-
-  prev.disabled = current === 0;
-
-  if(current === scenes.length - 1){
-    next.textContent = 'Replay ↻';
-  } else {
-    next.textContent = 'Next scene →';
-  }
+function showScene(i){
+ current=Math.max(0,Math.min(i,scenes.length-1));
+ scenes.forEach((s,n)=>s.classList.toggle('active',n===current));
+ bar.style.width=((current+1)/scenes.length*100)+'%';
+ counter.textContent=String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+ prev.disabled=current===0;
+ next.textContent=current===scenes.length-1?'Replay ↻':'Next scene →';
 }
-
-prev.addEventListener('click', () => showScene(current - 1));
-
-next.addEventListener('click', () => {
-  if(current === scenes.length - 1){
-    showScene(0);
-  } else {
-    showScene(current + 1);
-  }
+prev.onclick=()=>showScene(current-1);
+next.onclick=()=>showScene(current===scenes.length-1?0:current+1);
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')showScene(current+1);
+ if(e.key==='ArrowLeft')showScene(current-1);
 });
-
-document.addEventListener('keydown', event => {
-  if(event.key === 'ArrowRight') showScene(current + 1);
-  if(event.key === 'ArrowLeft') showScene(current - 1);
-});
-
 showScene(0);
 </script>
 </body>
