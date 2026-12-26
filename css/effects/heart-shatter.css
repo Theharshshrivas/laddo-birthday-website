@@ -1,0 +1,94 @@
+
+.heart-shatter-section {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 195, 226, 0.38),
+      transparent 65%
+    );
+}
+
+.heart-shatter-container {
+  position: relative;
+  width: min(85vw, 380px);
+  height: min(85vw, 380px);
+  max-height: 380px;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: drop-shadow(
+    0 15px 35px rgba(230, 80, 155, 0.2)
+  );
+}
+
+.heart-shatter-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.heart-shatter-container:focus-visible {
+  outline: 2px solid #e879b5;
+  outline-offset: 8px;
+  border-radius: 50%;
+}
+
+.heart-shatter-title {
+  color: #b94b83;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 0 12px 12px;
+  text-shadow: 0 3px 15px rgba(255, 125, 190, 0.2);
+}
+
+.heart-shatter-hint {
+  color: #a56b89;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  margin: 8px 0 0;
+  animation: heart-hint-pulse 2s ease-in-out infinite;
+}
+
+@keyframes heart-hint-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 480px) {
+  .heart-shatter-section {
+    min-height: 350px;
+  }
+
+  .heart-shatter-container {
+    width: 300px;
+    height: 300px;
+    max-width: 90vw;
+    max-height: 90vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-shatter-hint {
+    animation: none;
+  }
+}
