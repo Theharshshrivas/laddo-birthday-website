@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f7">
+  <title>Laddo | 3D Heart Surprise</title>
+
+  <link rel="stylesheet" href="css/effects/heart-shatter.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(
+        145deg,
+        #fff4fa,
+        #f8eaff,
+        #fff0f6
+      );
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview {
+      width: 100%;
+      text-align: center;
+      padding: 25px 12px;
+    }
+
+    .subtitle {
+      color: #a56b89;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border: 1px solid #edb5d0;
+      border-radius: 30px;
+      background: rgba(255,255,255,.7);
+      color: #b94b83;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .back-button:active {
+      transform: scale(.96);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="preview">
+    <h1 class="heart-shatter-title">
+      A Little Heart Surprise
+    </h1>
+
+    <p class="subtitle">
+      A special little surprise for Laddo
+    </p>
+
+    <section class="heart-shatter-section">
+      <div
+        id="heart-container"
+        class="heart-shatter-container"
+      ></div>
+    </section>
+
+    <p class="heart-shatter-hint" id="heart-hint">
+      TAP THE HEART TO BREAK IT
+    </p>
+
+    <button class="back-button" id="rebuild-button">
+      Rebuild Heart
+    </button>
+  </main>
+
+  <script type="module">
+    import { createHeartShatter } from
+      "./js/effects/heart-shatter.js";
+
+    const container = document.getElementById(
+      "heart-container"
+    );
+
+    const hint = document.getElementById("heart-hint");
+
+    const heart = createHeartShatter(container, {
+      onBreak() {
+        hint.textContent = "A LITTLE MAGIC HAPPENED";
+      },
+
+      onReassemble() {
+        hint.textContent = "PUTTING THE HEART BACK TOGETHER...";
+      }
+    });
+
+    document.getElementById("rebuild-button")
+      .addEventListener("click", () => {
+        if (heart.getState() === "broken") {
+          heart.reassembleHeart();
+        }
+      });
+
+    window.addEventListener("beforeunload", () => {
+      heart.dispose();
+    });
+  </script>
+</body>
+</html>
