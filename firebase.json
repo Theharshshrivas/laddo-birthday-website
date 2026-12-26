@@ -1,0 +1,15 @@
+
+{
+  "hosting": {
+    "site": "laddo-birthday",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".github/**",
+      "**/.*",
+      "**/node_modules/**",
+      "functions/**"
+    ]
+  }
+}
