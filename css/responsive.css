@@ -1,0 +1,117 @@
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .opening-content {
+    width: 92%;
+  }
+
+  .main-title {
+    font-size: clamp(58px, 12vw, 90px);
+  }
+
+  .ambient-glow {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  #experience,
+  #scene-container,
+  .scene {
+    min-height: 100svh;
+  }
+
+  .top-header {
+    padding: 22px 22px;
+  }
+
+  .brand {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .header-heart {
+    font-size: 20px;
+  }
+
+  .opening-content {
+    width: 100%;
+    padding: 105px 20px 55px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+  }
+
+  .main-title {
+    font-size: clamp(56px, 15vw, 76px);
+    letter-spacing: -2px;
+  }
+
+  .opening-description {
+    max-width: 290px;
+    margin: 25px auto 30px;
+    font-size: 13px;
+  }
+
+  .magic-button {
+    min-width: 190px;
+    padding: 15px 22px;
+    font-size: 13px;
+  }
+
+  .bottom-caption {
+    margin-top: 48px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .ambient-glow {
+    filter: blur(65px);
+    opacity: .32;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+  .main-title {
+    font-size: 53px;
+  }
+
+  .opening-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .magic-button {
+    min-width: 175px;
+  }
+}
+
+/* LANDSCAPE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .opening-content {
+    padding-top: 80px;
+    padding-bottom: 25px;
+  }
+
+  .main-title {
+    font-size: 58px;
+  }
+
+  .opening-description {
+    margin: 15px auto;
+  }
+
+  .bottom-caption {
+    margin-top: 22px;
+  }
+}
