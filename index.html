@@ -4,73 +4,321 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff1f8">
+  <meta name="theme-color" content="#170d24">
+  <meta name="description" content="A magical birthday experience made especially for Laddo.">
 
-  <title>A Magical Birthday | Laddo</title>
-
-  <meta name="description" content="A little magical birthday surprise made especially for Laddo.">
+  <title>For Laddo — A Little Universe of Magic</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/effects/heart-shatter.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #170d24;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: #fff8fc;
+      overflow-x: hidden;
+    }
+
+    #experience {
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 35%, #54305d 0%, transparent 48%),
+        radial-gradient(ellipse at 15% 85%, #392044 0%, transparent 45%),
+        linear-gradient(145deg, #170d24, #24132f 55%, #120c1d);
+    }
+
+    .ambient-background {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .48;
+      animation: glow-drift 12s ease-in-out infinite alternate;
+    }
+
+    .glow-one {
+      width: 320px;
+      height: 320px;
+      background: #d85ba8;
+      top: -130px;
+      left: -100px;
+    }
+
+    .glow-two {
+      width: 280px;
+      height: 280px;
+      background: #7654d9;
+      right: -100px;
+      top: 35%;
+      animation-delay: -4s;
+    }
+
+    .glow-three {
+      width: 240px;
+      height: 240px;
+      background: #bd6b9f;
+      bottom: -140px;
+      left: 35%;
+      animation-delay: -7s;
+    }
+
+    @keyframes glow-drift {
+      from { transform: translate3d(-10px, 0, 0) scale(1); }
+      to { transform: translate3d(30px, 35px, 0) scale(1.2); }
+    }
+
+    .top-header {
+      position: relative;
+      z-index: 5;
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+      padding: 27px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 10px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      color: #f4c8e4;
+    }
+
+    .header-heart {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff30;
+      border-radius: 50%;
+      color: #ff9dcf;
+      background: #ffffff0c;
+      animation: header-heart-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes header-heart-pulse {
+      50% { transform: scale(1.13); }
+    }
+
+    #scene-container {
+      min-height: calc(100svh - 90px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .scene {
+      min-height: calc(100svh - 90px);
+      display: grid;
+      place-items: center;
+      padding: 35px 22px 65px;
+    }
+
+    .opening-content {
+      width: min(720px, 100%);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: opening-arrive 1.2s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes opening-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .eyebrow {
+      color: #f4b9dc;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      margin: 0 0 25px;
+    }
+
+    .main-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(52px, 10vw, 92px);
+      line-height: .98;
+      font-weight: 500;
+      letter-spacing: -2px;
+      margin: 0;
+      color: #fff7fb;
+      text-shadow: 0 10px 50px #ed8acb30;
+    }
+
+    .main-title span {
+      display: block;
+      font-style: italic;
+      color: #f6acd6;
+      margin-top: 10px;
+    }
+
+    .opening-description {
+      max-width: 390px;
+      margin: 27px auto 34px;
+      color: #e2cddd;
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .magic-button {
+      position: relative;
+      overflow: hidden;
+      min-height: 54px;
+      padding: 0 30px;
+      border: 1px solid #ffc5e4;
+      border-radius: 100px;
+      background: linear-gradient(120deg, #f3a4d0, #d889c5);
+      color: #32152e;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      box-shadow: 0 10px 35px #e77cbd40;
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .magic-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 45px #e77cbd65;
+    }
+
+    .magic-button:active {
+      transform: scale(.96);
+    }
+
+    .magic-button span {
+      margin-left: 12px;
+      font-size: 16px;
+    }
+
+    .bottom-caption {
+      margin-top: 55px;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #c9a9c8;
+      opacity: .8;
+    }
+
+    @media (max-width: 600px) {
+      .top-header {
+        padding: 20px 0;
+      }
+
+      .scene {
+        padding-top: 20px;
+        padding-bottom: 45px;
+      }
+
+      .main-title {
+        letter-spacing: -1px;
+      }
+
+      .opening-description {
+        font-size: 13px;
+        max-width: 290px;
+      }
+
+      .bottom-caption {
+        margin-top: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
   <div id="experience">
 
-    <div class="ambient-background">
+    <div class="ambient-background" aria-hidden="true">
       <div class="ambient-glow glow-one"></div>
       <div class="ambient-glow glow-two"></div>
       <div class="ambient-glow glow-three"></div>
     </div>
 
     <header class="top-header">
-      <div class="brand">A LITTLE MAGIC</div>
-      <div class="header-heart">♥</div>
+      <div class="brand">A LITTLE UNIVERSE OF MAGIC</div>
+      <div class="header-heart" aria-hidden="true">♥</div>
     </header>
 
     <main id="scene-container">
 
       <section id="opening-scene" class="scene active">
-
         <div class="opening-content">
 
-          <p class="eyebrow">A LITTLE SOMETHING, FOR YOU</p>
+          <p class="eyebrow">SOMETHING MAGICAL IS WAITING</p>
 
           <h1 class="main-title">
-            A Magical
-            <span>Birthday</span>
+            This Day
+            <span>Is Yours.</span>
           </h1>
 
           <p class="opening-description">
-            Someone special deserves something extraordinary.
+            One little world, countless surprises
+            and a special celebration made just for you.
           </p>
 
-          <button id="begin-button" class="magic-button">
-            Open Your Surprise
+          <button
+            id="begin-button"
+            class="magic-button"
+            type="button"
+          >
+            Enter Your Little World
             <span>↗</span>
           </button>
 
           <p class="bottom-caption">
-            MADE Her brother  · JUST FOR YOU
+            A SPECIAL CREATION · JUST FOR LADDO
           </p>
 
         </div>
-
       </section>
 
     </main>
-
   </div>
 
   <script type="module" src="js/app.js"></script>
-
 </body>
 </html>
